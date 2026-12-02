@@ -16,6 +16,13 @@
       "groupName": "npm minor and patch dependencies"
     },
     {
+      "description": "Upgrade Vite and its plugins/test runner together so peer ranges stay compatible",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["vite", "@vitejs/**", "vitest", "@vitest/**"],
+      "matchUpdateTypes": ["major"],
+      "groupName": "vite major"
+    },
+    {
       "description": "Group GitHub Actions updates",
       "matchManagers": ["github-actions"],
       "groupName": "GitHub Actions"
