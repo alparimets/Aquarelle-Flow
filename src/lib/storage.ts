@@ -12,6 +12,7 @@ export const KEYS = {
   settings: 'aquarelle_flow_v1_settings',
   savedPalettes: 'aquarelle_flow_v1_saved_palettes',
   history: 'aquarelle_flow_v1_history',
+  study: 'aquarelle_flow_v1_study',
 } as const;
 
 // Storage can be missing or throw (private mode, blocked cookies), so the app must keep working without it.

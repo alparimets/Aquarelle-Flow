@@ -41,7 +41,7 @@ export function composeIdea(subject: Subject, mood: Mood, twist: Twist, formatId
     subjectTags: subject.tags,
     art: parseArt(subject.art),
     harmonies: subject.harmonies,
-    challenge: { title: twist.title, text: twist.text },
+    challenge: { id: twist.id, title: twist.title, text: twist.text },
     minutes: Math.max(15, BASE_MINUTES[subject.difficulty] + twist.minutes),
   };
 }

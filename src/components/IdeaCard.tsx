@@ -1,10 +1,12 @@
-import { Bookmark, BookmarkCheck, Clock, Flame, PenLine } from 'lucide-react';
+import { useState } from 'react';
+import { Bookmark, BookmarkCheck, PenLine } from 'lucide-react';
 import { CATEGORIES_BY_ID, Idea } from '../data/ideas';
 import { Pigment } from '../data/pigments';
 import { PaintSet, Palette } from '../lib/paletteEngine';
 import Badge from './Badge';
 import PalettePanel from './PalettePanel';
 import StepGuide from './StepGuide';
+import StudyCard from './StudyCard';
 import StepIllustration from './StepIllustration';
 
 interface Props {
@@ -25,6 +27,7 @@ function Label({ children }: { children: string }) {
 }
 
 export default function IdeaCard({ idea, saved, onToggleSave, palette, paints, locked, onToggleLock, onShuffleHarmony, onSwap, onOpenPaintbox }: Props) {
+  const [step, setStep] = useState(1);
   const category = CATEGORIES_BY_ID.get(idea.category);
   const accent = category?.accent ?? '#7A9A65';
   return (
@@ -40,9 +43,6 @@ export default function IdeaCard({ idea, saved, onToggleSave, palette, paints, l
             <Badge accent={accent}>{category?.label}</Badge>
             <Badge accent="#B5A58A">{idea.format}</Badge>
             <Badge accent="#8E7CB3">{idea.mood.label}</Badge>
-            <Badge accent="#6B645B">
-              <Clock size={12} aria-hidden /> about {idea.minutes} min
-            </Badge>
           </div>
           <h2 className="mt-5 text-3xl font-semibold sm:text-4xl">{idea.title}</h2>
           <p className="mt-2 font-serif text-lg italic text-ink-soft">{idea.hook}</p>
@@ -57,18 +57,10 @@ export default function IdeaCard({ idea, saved, onToggleSave, palette, paints, l
         </figure>
       </div>
 
-      {idea.challenge && (
-        <section
-          className="mt-6 flex gap-3 rounded-xl border border-dashed p-4"
-          style={{ borderColor: '#D46A7E99', backgroundColor: '#D46A7E12' }}
-        >
-          <Flame size={20} aria-hidden className="mt-0.5 shrink-0" />
-          <div>
-            <h3 className="font-sans text-xs font-semibold uppercase tracking-widest text-ink-soft">Today's challenge · {idea.challenge.title}</h3>
-            <p className="mt-1">{idea.challenge.text}</p>
-          </div>
-        </section>
-      )}
+      <section className="mt-8">
+        <Label>Quick study</Label>
+        <StudyCard idea={idea} paints={paints} step={step} onStep={setStep} />
+      </section>
 
       <section className="mt-8">
         <Label>Palette and pigments</Label>
@@ -84,7 +76,7 @@ export default function IdeaCard({ idea, saved, onToggleSave, palette, paints, l
 
       <section className="mt-10">
         <Label>Step by step</Label>
-        <StepGuide key={idea.id} idea={idea} palette={palette} paints={paints} />
+        <StepGuide idea={idea} palette={palette} paints={paints} step={step} onStep={setStep} />
       </section>
 
       <section
