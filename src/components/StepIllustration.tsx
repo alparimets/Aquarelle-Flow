@@ -15,6 +15,15 @@ interface Props {
   className?: string;
 }
 
+interface PaintedProps {
+  strokes: readonly Stroke[];
+  paints: PaintSet;
+  step: number;
+  label: string;
+  className?: string;
+  viewBox?: string;
+}
+
 const INK = '#2B2B2B';
 const PENCIL = '#8C857B';
 
@@ -33,15 +42,19 @@ function colourOf(paint: Paint, strength: number, paints: PaintSet): string {
 }
 
 /** A procedural watercolour painting of the idea, built up to the given step. */
-export default function StepIllustration({ art, paints, step, seed, label, className = '' }: Props) {
-  const strokes = useStrokes(art, seed);
+export default function StepIllustration({ art, seed, ...rest }: Props) {
+  return <PaintedSvg strokes={useStrokes(art, seed)} {...rest} />;
+}
+
+/** Renders strokes as watercolour: wobbly edges, wet-in-wet blurs, granulation and paper grain. */
+export function PaintedSvg({ strokes, paints, step, label, className = '', viewBox = '0 0 240 180' }: PaintedProps) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const url = (name: string) => `url(#${uid}-${name})`;
   const painted = strokes.filter((s) => s.stage <= step);
 
   return (
     <svg
-      viewBox="0 0 240 180"
+      viewBox={viewBox}
       role={label ? 'img' : undefined}
       aria-label={label || undefined}
       aria-hidden={label ? undefined : true} className={`block h-auto w-full ${className}`} style={{ colorScheme: 'light' }}>
@@ -112,7 +125,7 @@ export default function StepIllustration({ art, paints, step, seed, label, class
             }
             const fill = s.kind === 'graded' ? url(`g${i}`) : colour;
             // Graded washes are full-bleed skies and water: no edge wobble, so no paper peeks in at the border.
-            const filter = s.kind === 'graded' ? undefined : role?.grainy ? url('grain') : url('edge');
+            const filter = s.kind === 'graded' ? undefined : s.grain || role?.grainy ? url('grain') : url('edge');
             return (
               <path
                 key={i}

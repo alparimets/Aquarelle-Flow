@@ -1,14 +1,17 @@
-import { useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Idea } from '../data/ideas';
+import { techniquesForStep } from '../data/techniques';
 import { STAGE_TITLES, STEP_TEXT, VARIANT_TEXT } from '../illustrations/steps';
 import { PaintSet, Palette } from '../lib/paletteEngine';
 import StepIllustration from './StepIllustration';
+import TechniqueChip from './TechniqueChip';
 
 interface Props {
   idea: Idea;
   palette: Palette;
   paints: PaintSet;
+  step: number;
+  onStep: (step: number) => void;
 }
 
 function listNames(names: string[]): string {
@@ -29,8 +32,8 @@ export function stepTexts(idea: Idea, palette: Palette, paints: PaintSet): strin
   });
 }
 
-export default function StepGuide({ idea, palette, paints }: Props) {
-  const [step, setStep] = useState(1);
+export default function StepGuide({ idea, palette, paints, step, onStep: setStep }: Props) {
+  const techniques = techniquesForStep(idea.art.archetype, step - 1);
   const texts = stepTexts(idea, palette, paints);
   const label = (n: number) => `Step ${n}: ${STAGE_TITLES[n - 1]}`;
 
@@ -80,10 +83,18 @@ export default function StepGuide({ idea, palette, paints }: Props) {
           </p>
           <h4 className="mt-1 text-xl font-semibold">{STAGE_TITLES[step - 1]}</h4>
           <p className="mt-2">{texts[step - 1]}</p>
+          {techniques.length > 0 && (
+            <p className="mt-3 flex flex-wrap items-center gap-1.5 text-xs text-ink-soft">
+              <span>Technique for this step:</span>
+              {techniques.map((t) => (
+                <TechniqueChip key={t.id} technique={t} />
+              ))}
+            </p>
+          )}
           <div className="mt-4 flex gap-2">
             <button
               type="button"
-              onClick={() => setStep((s) => Math.max(1, s - 1))}
+              onClick={() => setStep(Math.max(1, step - 1))}
               disabled={step === 1}
               className="inline-flex items-center gap-1 rounded-full border border-ink/20 bg-white px-4 py-2 text-sm font-medium transition-all duration-300 hover:border-ink disabled:opacity-40"
             >
@@ -91,7 +102,7 @@ export default function StepGuide({ idea, palette, paints }: Props) {
             </button>
             <button
               type="button"
-              onClick={() => setStep((s) => Math.min(5, s + 1))}
+              onClick={() => setStep(Math.min(5, step + 1))}
               disabled={step === 5}
               className="inline-flex items-center gap-1 rounded-full bg-sap-dark px-4 py-2 text-sm font-medium text-white transition-all duration-300 hover:bg-ink disabled:opacity-40"
             >

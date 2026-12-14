@@ -26,7 +26,7 @@ export interface Idea {
   art: ArtSpec;
   /** Harmonies that suit this idea, best first; "Shuffle harmony" cycles through all of them. */
   harmonies: readonly HarmonyId[];
-  challenge: { title: string; text: string } | null;
+  challenge: { id: string; title: string; text: string } | null;
   minutes: number;
 }
 

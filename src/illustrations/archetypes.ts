@@ -39,11 +39,13 @@ export interface Stroke {
   upward?: boolean;
   /** Include in the pencil sketch. */
   sketch: boolean;
+  /** Force the granulating texture regardless of the pigment. */
+  grain?: boolean;
 }
 
 type Opt = Partial<Omit<Stroke, 'd' | 'paint' | 'stage'>>;
 
-const wash = (d: string, paint: Paint, stage: Stage, strength = 0.6, opt: Opt = {}): Stroke => ({
+export const wash = (d: string, paint: Paint, stage: Stage, strength = 0.6, opt: Opt = {}): Stroke => ({
   d,
   paint,
   stage,
@@ -52,21 +54,21 @@ const wash = (d: string, paint: Paint, stage: Stage, strength = 0.6, opt: Opt = 
   sketch: paint !== 'white',
   ...opt,
 });
-const soft = (d: string, paint: Paint, stage: Stage, strength = 0.5, opt: Opt = {}): Stroke =>
+export const soft = (d: string, paint: Paint, stage: Stage, strength = 0.5, opt: Opt = {}): Stroke =>
   wash(d, paint, stage, strength, { kind: 'soft', sketch: false, ...opt });
-const graded = (d: string, paint: Paint, stage: Stage, from: number, to: number, opt: Opt = {}): Stroke =>
+export const graded = (d: string, paint: Paint, stage: Stage, from: number, to: number, opt: Opt = {}): Stroke =>
   wash(d, paint, stage, from, { kind: 'graded', to, sketch: false, ...opt });
-const line = (d: string, paint: Paint, stage: Stage, width = 1.5, strength = 0.8, opt: Opt = {}): Stroke =>
+export const line = (d: string, paint: Paint, stage: Stage, width = 1.5, strength = 0.8, opt: Opt = {}): Stroke =>
   wash(d, paint, stage, strength, { kind: 'line', width, sketch: paint !== 'ink' && paint !== 'white', ...opt });
-const white = (d: string, stage: Stage, opt: Opt = {}): Stroke => wash(d, 'white', stage, 1, { sketch: false, ...opt });
-const ink = (d: string, stage: Stage = 5, width = 1): Stroke => line(d, 'ink', stage, width, 1);
+export const white = (d: string, stage: Stage, opt: Opt = {}): Stroke => wash(d, 'white', stage, 1, { sketch: false, ...opt });
+export const ink = (d: string, stage: Stage = 5, width = 1): Stroke => line(d, 'ink', stage, width, 1);
 
-const dots = (pts: readonly Pt[], r: number | ((i: number) => number)) =>
+export const dots = (pts: readonly Pt[], r: number | ((i: number) => number)) =>
   pts.map((p, i) => circle(p[0], p[1], typeof r === 'number' ? r : r(i))).join(' ');
 
 const sky = (paint: Paint = 'base', bottom = H, from = 0.55, to = 0.05) => graded(rect(0, 0, W, bottom), paint, 2, from, to);
 
-function scatter(rnd: () => number, count: number, x0: number, x1: number, y0: number, y1: number): Pt[] {
+export function scatter(rnd: () => number, count: number, x0: number, x1: number, y0: number, y1: number): Pt[] {
   return Array.from({ length: count }, () => [lerp(x0, x1, rnd()), lerp(y0, y1, rnd())] as Pt);
 }
 
