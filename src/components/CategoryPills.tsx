@@ -1,5 +1,5 @@
 import { CATEGORIES } from '../data/ideas';
-import { CategoryFilter } from '../lib/inspire';
+import { CategoryFilter } from '../lib/ideaEngine';
 
 interface Props {
   value: CategoryFilter;
