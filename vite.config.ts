@@ -5,13 +5,15 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   base: './',
   plugins: [react()],
+  // One small static app: a single ~170 kB (gzipped) bundle is simpler than code-splitting.
+  build: { chunkSizeWarningLimit: 600 },
   test: {
     environment: 'node',
     include: ['src/**/*.test.ts'],
     coverage: {
       provider: 'v8',
       reporter: ['text-summary', 'lcov'],
-      include: ['src/lib/**', 'src/data/**'],
+      include: ['src/lib/**', 'src/data/**', 'src/illustrations/**'],
       exclude: ['src/**/*.test.ts'],
     },
   },
