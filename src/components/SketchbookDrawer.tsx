@@ -51,7 +51,7 @@ export default function SketchbookDrawer({ open, onClose, onOpenIdea }: Props) {
       ) : (
         <ul className="space-y-4">
           {saved.map((idea) => (
-            <li key={idea.id} className="rounded-sm border border-paper-edge bg-white p-4 shadow-lift">
+            <li key={idea.id} className="rounded-xs border border-paper-edge bg-white p-4 shadow-lift">
               <Badge accent={CATEGORIES_BY_ID.get(idea.category)?.accent ?? '#7A9A65'}>{idea.format}</Badge>
               <h3 className="mt-2 text-lg font-semibold">{idea.title}</h3>
               <p className="text-sm italic text-ink-soft">{idea.hook}</p>
