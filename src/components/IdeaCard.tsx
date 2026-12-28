@@ -33,9 +33,9 @@ export default function IdeaCard({ idea, saved, onToggleSave, palette, paints, l
   return (
     <article
       aria-label={idea.title}
-      className="relative rounded-sm border border-paper-edge bg-paper-card p-5 shadow-card outline outline-1 outline-offset-[-10px] outline-paper-edge sm:p-10"
+      className="relative rounded-xs border border-paper-edge bg-paper-card p-5 shadow-card outline outline-1 outline-offset-[-10px] outline-paper-edge sm:p-10"
     >
-      <span aria-hidden className="washi absolute -top-3 left-1/2 h-6 w-28 -translate-x-1/2 -rotate-2 shadow-sm" />
+      <span aria-hidden className="washi absolute -top-3 left-1/2 h-6 w-28 -translate-x-1/2 -rotate-2 shadow-xs" />
 
       <div className="grid gap-6 md:grid-cols-[1fr_minmax(0,300px)] md:items-start">
         <div>
@@ -51,7 +51,7 @@ export default function IdeaCard({ idea, saved, onToggleSave, palette, paints, l
             <p>{idea.prompt}</p>
           </section>
         </div>
-        <figure className="-rotate-1 rounded-sm bg-white p-2 pb-3 shadow-lift">
+        <figure className="-rotate-1 rounded-xs bg-white p-2 pb-3 shadow-lift">
           <StepIllustration art={idea.art} paints={paints} step={5} seed={idea.id} label={`A finished sketch of ${idea.title}`} />
           <figcaption className="mt-2 text-center font-serif text-sm italic text-ink-soft">Where you're heading</figcaption>
         </figure>
