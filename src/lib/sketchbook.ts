@@ -1,27 +1,17 @@
-import { IDEAS_BY_ID } from '../data/ideas';
+import { resolveIdea } from './ideaEngine';
+import { StorageLike } from './storage';
 
-export interface StorageLike {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-}
+export { getBrowserStorage } from './storage';
+export type { StorageLike } from './storage';
 
 export const STORAGE_KEY = 'aquarelle-flow:sketchbook';
-
-// Storage can be missing or throw (private mode, blocked cookies), so the app must keep working without it.
-export function getBrowserStorage(): StorageLike | null {
-  try {
-    return globalThis.localStorage ?? null;
-  } catch {
-    return null;
-  }
-}
 
 export function loadSaved(storage: StorageLike | null): string[] {
   if (!storage) return [];
   try {
     const parsed: unknown = JSON.parse(storage.getItem(STORAGE_KEY) ?? '[]');
     if (!Array.isArray(parsed)) return [];
-    const valid = parsed.filter((id): id is string => typeof id === 'string' && IDEAS_BY_ID.has(id));
+    const valid = parsed.filter((id): id is string => typeof id === 'string' && resolveIdea(id) !== undefined);
     return [...new Set(valid)];
   } catch {
     return [];

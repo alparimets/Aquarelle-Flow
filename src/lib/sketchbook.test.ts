@@ -30,6 +30,11 @@ describe('loadSaved', () => {
     expect(loadSaved(memoryStorage(JSON.stringify([id, id, 'gone', 42])))).toEqual([id]);
   });
 
+  it('keeps generated idea ids', () => {
+    const id = 'g.fox.moonlit.salt.postcard';
+    expect(loadSaved(memoryStorage(JSON.stringify([id, 'g.fox.nope.salt.postcard'])))).toEqual([id]);
+  });
+
   it('ignores corrupted or unexpected data', () => {
     expect(loadSaved(memoryStorage('{not json'))).toEqual([]);
     expect(loadSaved(memoryStorage('{"a":1}'))).toEqual([]);
